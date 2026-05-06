@@ -1,0 +1,49 @@
+{
+  "name": "@rediadastra/powertranz-sdk",
+  "version": "1.0.0",
+  "description": "TypeScript SDK for the PowerTranz payment gateway API — supports FPI, SPI, 3DS, fraud check, tokenization, and recurring payments",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "example:sale": "npx tsx examples/sale.ts",
+    "example:spi": "npx tsx examples/spi-3ds.ts"
+  },
+  "keywords": ["powertranz", "payment-gateway", "3ds", "ecommerce", "typescript"],
+  "author": "RediAdAstra",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RediAdAstra/powertranz-sdk.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "dotenv": "^17.2.4",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

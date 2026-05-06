@@ -1,0 +1,1140 @@
+URL,Title,Section,Content
+https://developer.powertranz.com,The PowerTranz Developer Hub,,"Welcome to the PowerTranz developer hub. Here you will find comprehensive guides and documentation to help you start working with PowerTranz as quickly as possible.
+Our integrations make it easy for merchants to process online payments.
+We offer a variety of integrations to meet your specific needs."
+https://developer.powertranz.com/changelog,Changelog,,"Welcome to Powertranz
+almost 3 years ago
+Welcome to version 1.0 of the developer hub and documentation for Powertranz!"
+https://developer.powertranz.com/changelog,Changelog,## Welcome to Powertranz,
+https://developer.powertranz.com/changelog/welcome-to-powertranz,Welcome to Powertranz,,Welcome to version 1.0 of the developer hub and documentation for Powertranz!
+https://developer.powertranz.com/docs,Integration Types,,"Powertranz supports two primary integration methods. The table below summarizes and compares SPI and FPI.
+Type of     Integration
+When it is suitable to use
+SPI (Simple Payment Integration)
+You can quickly integrate 3D Secure functionality to your checkout page by utilizing SPI.
+SPI orchestrates all redirects and calls to necessary endpoints on your behalf and returns 3DS2 authentication results to your call back endpoint
+To elaborate more, the successful response received to your first SPI requ"
+https://developer.powertranz.com/docs,Integration Types,### Note !,
+https://developer.powertranz.com/docs,Integration Types,table,Type of     Integration | When it is suitable to use
+https://developer.powertranz.com/docs,Integration Types,table,"SPI (Simple Payment Integration) | You can quickly integrate 3D Secure functionality to your checkout page by utilizing SPI.SPI orchestrates all redirects and calls to necessary endpoints on your behalf and returns 3DS2 authentication results to your call back endpointTo elaborate more, the successful response received to your first SPI request contains an HTML Form accompanied by JavaScript code that does the magic . You give control to SPI processing by injecting this code into an iFrame which resides within the cardholder's browser to initiate the subsequent steps.This code populates hidden form fields with required data and then submits the form to other endpoints to continue the process.All redirects happen in the background and interactions between cardholder browser will be managed by SPI.If authentication is successful, you will receive the response on your application."
+https://developer.powertranz.com/docs,Integration Types,table,"FPI (Full Payment Integration) | You have more control over user experience while performing 3DS2 authentication if you choose FPI as integration type.You should collect required information from cardholder browser and submit it part of your request. Once you receive the response, you should call next endpoints based on FPI documentation and continue the process to finalize the authentication."
+https://developer.powertranz.com/docs/3ds,3D Secure,,"What is 3DS ?
+3D Secure, often referred to as ""3DS,"" is a security protocol designed to enhance the security of online credit and debit card transactions. It was developed by major card networks like Visa, Mastercard, and others to provide an extra layer of protection against unauthorized use of cards during online transactions.
+3DS gets its name from the fact that it is based on a three-domain model; each domain refers to one of the parties involved in the authentication process:
+Acquirer Domai"
+https://developer.powertranz.com/docs/3ds,3D Secure,# What is 3DS ?,
+https://developer.powertranz.com/docs/3ds-authentication-response-code,3DS  Response Code,,(RiskManagement.ThreeDSecure.ResponseCode)
+https://developer.powertranz.com/docs/3ds-authentication-result,3DS Authentication Result,,"After the completion of the 3DS authentication process, Powertranz returns the authentication response to the merchant application.
+The authentication response contains a nested object
+""RiskManagement.ThreeDSecure""
+that holds critical data related to the outcome of the 3DS authentication.
+🚧
+**You should be able to interpret important field values and decide whether to proceed with payment completion.
+Example response :
+JSON
+{
+""TransactionType"": 1,
+""Approved"": false,
+""TransactionIdentifier"": ""79d"
+https://developer.powertranz.com/docs/3ds-authentication-result,3DS Authentication Result,### **You should be able to interpret important field values and decide whether to proceed with payment completion.,
+https://developer.powertranz.com/docs/3ds-authentication-status,3DS Authentication Status,,(RiskManagement.ThreeDSecure.AuthenticationStatus)
+https://developer.powertranz.com/docs/api-keys,API Keys,,"All requests to endpoints are HTTP POST requests over TLS with JSON payloads in the body. The HTTP header must include merchant authentication parameters (PowerTranzId and Password).
+Header Name
+Required
+Notes
+PowerTranz-PowerTranzPassword
+✅
+This is the merchant's unique
+processing password.
+PowerTranz-PowerTranzId
+✅
+Merchant identifier for the merchant's
+account with PowerTranz.
+Example: 99901066
+PowerTranz-GatewayKey
+❌
+Additional token
+*Do not include until the value is provided by
+PowerTranz*"
+https://developer.powertranz.com/docs/api-keys,API Keys,### Note,
+https://developer.powertranz.com/docs/api-keys,API Keys,table,Header Name | Required | Notes
+https://developer.powertranz.com/docs/api-keys,API Keys,table,PowerTranz-PowerTranzPassword | ✅ | This is the merchant's uniqueprocessing password.
+https://developer.powertranz.com/docs/api-keys,API Keys,table,PowerTranz-PowerTranzId | ✅ | Merchant identifier for the merchant'saccount with PowerTranz.Example: 99901066
+https://developer.powertranz.com/docs/api-keys,API Keys,table,PowerTranz-GatewayKey | ❌ | Additional token*Do not include until the value is provided byPowerTranz**
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,,"After examining the cardholder 3DS2 authentication and fraud check results, you can now make the decision to proceed with the financial transaction. Depending on your integration method, you can complete the payment by making a call to either
+/api/spi/payment
+or
+/api/payment
+and providing the required
+spitoken
+.
+Powertranz will initiate a financial transaction request to the issuing bank and will return the obtained results to the merchant web application. the successful response will look like "
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,# Understanding the Differences Between Auth and Sale endpoints,
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,### Authorization,
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,### Sale,
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,# Additional Endpoints to Manage Financial Transactions,
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,### Capture,
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,### Refund,
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,### Void,
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,### Good to Know !,
+https://developer.powertranz.com/docs/authorization-result,Financial Authorization Result,### Note !,
+https://developer.powertranz.com/docs/billing-address,Cardholder and Billing Address Fields,,"❗️
+Note !
+The card associations have mandated the minimum following fields be included in a 3DS2 authentication request:
+CardholderName
+EmailAddress or PhoneNumber
+IP
+ScreenHeight
+ScreenWidth
+Including as many BillingAdress fields as possible, is recommended for a better chance of frictionless flow.
+Please note the requirements for fields and accepted data as defined in the API Reference.
+Some common issues are caused by:
+Unsupported characters or exceeding fields lengths in Cardholder name or B"
+https://developer.powertranz.com/docs/billing-address,Cardholder and Billing Address Fields,### Note !,
+https://developer.powertranz.com/docs/billing-address,Cardholder and Billing Address Fields,### Note !,
+https://developer.powertranz.com/docs/character-set,Character Set,,The EMV 3DS protocol uses the ISO 8859 common character set for allowed values. Authentication will fail if a 3DS authentication request parameter (such as cardholder name) is sent in an unsupported character set.
+https://developer.powertranz.com/docs/contacts,Contact Your Support Team,,"You can contact our support team at
+[email protected]"
+https://developer.powertranz.com/docs/cvv2-reponse-codes,CVV2 Reponse codes,,"While 3DS2 provides strong cardholder authentication and reduces the need for additional verification steps, the CVV2 response still serves as an added layer of security, especially for scenarios where 3DS2 is not applicable or not supported. Additionally, some transactions may not require 3DS2 authentication, and in those cases, CCV2 response can help mitigate potential fraud. Note that some acquirers mandate that CVV2 be included in all transaction requests.
+Powertranz extracts the CVV2 verifi"
+https://developer.powertranz.com/docs/cvv2-reponse-codes,CVV2 Reponse codes,table,Code | Definition
+https://developer.powertranz.com/docs/cvv2-reponse-codes,CVV2 Reponse codes,table,M | Match
+https://developer.powertranz.com/docs/cvv2-reponse-codes,CVV2 Reponse codes,table,N | No match.
+https://developer.powertranz.com/docs/cvv2-reponse-codes,CVV2 Reponse codes,table,P | Not Processed
+https://developer.powertranz.com/docs/cvv2-reponse-codes,CVV2 Reponse codes,table,S | Should be on card but was not provided. (Visa only)
+https://developer.powertranz.com/docs/cvv2-reponse-codes,CVV2 Reponse codes,table,U | Issuer not participating or certified.
+https://developer.powertranz.com/docs/eci-value,3DS ECI value,,(RiskManagement.ThreeDSecure.Eci)
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,,"1. Introduction
+This document serves as a developer guide for integrating Powertranz payment processing into a merchant’s website. It outlines the integration method for non-3DS e-commerce transactions that does not use services that require any cardholder browser redirects.
+If the merchant integration requires hosted payment pages (HPP), 3DS or Fraud Control, please refer to the SPI integration guides.
+❗️
+Notes!
+Most banks require merchant integrations to use 3DS for added security. If you plan"
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,# 1. Introduction,
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,### Notes!,
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,# Where to start?,
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,# Steps,
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,### Note !,
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,table,Endpoint | Description | Type | Method | 
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/auth
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/sale
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,table,RiskMgmt | Non-financial transaction. Used to tokenize a card. | Non-financial | POST | <API Root>/api/RiskMgmt
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/ecom-non-3ds,FPI non 3DS,table,Void | Voids an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/faqs,FAQs,,"What is this notification about?
+The recent notification from the payment gateway outlines the introduction of a new security layer, scheduled for deployment in the coming month. While the message included technical details, it’s important to clarify that the notice does not imply that every client must make changes. Rather, it is a recommendation to validate that your current website integration (including any plugins or hosted payment modules) is already aligned with the updated security stand"
+https://developer.powertranz.com/docs/fcdetails,FcDetails,,"If a Kount assessment has been conducted successfully, the
+FcDetails
+object will provide additional transaction-related information. This data can also be found in the Kount portal.  Possible fields from FcDetails object are detailed in the table below.
+Parameter Name
+Req
+Format
+Length Max/Value
+Description
+FcDetails
+C
+Data
+Data received directly from Kount.
+Version
+C
+AN
+4
+Version of Kount
+Mode
+C
+AN
+1
+Fixed value U
+TransactionId
+C
+AN
+12
+Kount transaction ID number
+MerchantId
+C
+N
+Kount Merchant I"
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Parameter Name | Req | Format | Length Max/Value | Description
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,FcDetails | C | Data |  | Data received directly from Kount.
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Version | C | AN | 4 | Version of Kount
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Mode | C | AN | 1 | Fixed value U
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,TransactionId | C | AN | 12 | Kount transaction ID number
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,MerchantId | C | N |  | Kount Merchant ID
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,SessionId | C | AN | 32 | Unique Session ID
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,OrderNumber | C | AN | 32 | Merchant’s Order Number
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Auto | C | AN | 1 | Auto-decision response code:• A - Approve• D - Decline• R - Review• E – EscalateSame as value FcResponseCode
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Score | C | N |  | Kount Score
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Geox | C | AN | 2 | The persona-related country with the highest probability of fraud
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,"Brand | C | AN | 4 | Brand of the credit card used: Amex, MSTR"
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Velo | C | N |  | Quantity of orders seen from persona within last 14 days
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Vmax | C | N |  | Quantity of orders from persona within the most active 6-hour window in last 14 days
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Network | C | AN | 1 | Riskiest network type associatedwith persona within thelast 14 days• A - Anonymous• H - High School• L - Library• N - Normal• O - Open Proxy• P - Prison• S - Satellite
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Kaptcha | C | BOOL |  | Whether or not the Data Collector process collected device data
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Proxy | C | BOOL |  | Was a proxy server detected with this order
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Emails | C | N |  | Total number of unique email addresses associated with the persona as seen by Kount
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,HttpCountry | C | AN | 2 | User Home country the device owner has set in the device’s Control Panel
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,"TimeZone | C | AN | 6 | The timezone the device owner, has set in the device’s Control Panel. The value listed represents the number of minutes from Greenwich Meantime.Divide by 60 to get the number of hours."
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Cards | C | N |  | Total number of credit cards associated with the persona as seen by Kount
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,PcRemote | C | BOOL |  | Is the device enabled to use PC Remote software
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Devices | C | N |  | Total number of unique devices associated with the persona as seen by Kount
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,"DeviceLayers | C | AN | 55 | Five device layers represent the operating system, browser, javascript, cookie, and flash settings. Device layers are used to create the device fingerprint."
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,"MobileForwarder | C | BOOL |  | If the device is mobile, is it using a forwarder to process the carrier’s service?"
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,VoiceDevice | C | BOOL |  | Is the device voice-activated?
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,LocalTime | C | AN | 20 | The local time the device owner has set in the device’s Control Panel
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,FingerPrint | C | AN | 32 | The unique fingerprint of the device placing the order
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Flash | C | BOOL |  | A flag to indicate if the device placing the order has ’flash’ enabled or not
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Language | C | AN | 2 | The language the device owner has set in the device’s Control Panel
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Country | C | AN | 2 | Two-character ISO country code associated with the physical device
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Cookies | C | BOOL |  | Flag to indicate if the device placing the order has ’cookies’ enabled.
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,"MobileDevice | C | BOOL |  | Is the device placing the order of a mobile nature (iPhone, Android, Blackberry, iPad, etc.)"
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Site | C | AN | 8 | Website or Merchant ID (processor) identifier of where the order originated
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,IPAddress | C | N |  | Proxy IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,IPAddressLatitude | C | N |  | Latitude of the proxy IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,IPAddressLongitude | C | N |  | Longitude of the proxy IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,"IPAddressCountry | C | AN | 2 | Country of Proxy IP address (2, US)"
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,IPAddressRegion | C | AN | 2 | State/Region of the proxy IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,IPAddressCity | C | AN | 255 | City of the proxy IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,IPAddressOrganization | C | AN | 64 | Owner of the IP address or address block
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,DateDeviceFirstSeen | C | AN | 10 | Date Device First Seen
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,UserAgentString | C | AN | 1024 | User Agent String
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,DeviceScreenResolution | C | AN | 10 | Device screen resolution
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,OS | C | AN | 64 | Operating System
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,ErrorCode | C | AN |  | Error code returned from Kount.
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Browser | C | AN | 64 | Web Browser
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Javascript | C | BOOL |  | Flag to indicate if the device placing the order has ’javascript’ enabled or not
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,"MobileType | C | AN | 32 | iPhone; Android; iPad, etc."
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,PiercedIPAddress |  | N |  | Pierced IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,PiercedIPAddressLatitude | C | N |  | Latitude of the pierced IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,PiercedIPAddressLongitude | C | N |  | Longitude of the pierced IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,"PiercedIPAddressCountry | C | AN | 2 | Country of pierced IP address (2, US)"
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,PiercedIPAddressRegion | C | AN | 2 | State/Region of the pierced IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,PiercedIPAddressCity | C | AN | 255 | City of the pierced IP address
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,PiercedIPAddressOrganization | C | AN | 64 | Owner of pierced IP address or address block
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,ReasonCode | C | AN | 16 | Custom Reason Code associated with Rule Action
+https://developer.powertranz.com/docs/fcdetails,FcDetails,table,Region | C | AN | 2 | The region associated with the device location
+https://developer.powertranz.com/docs/fcresponsecode,FcResponseCode,,"FcResponseCode represents the response code returned by Kount's system after analyzing a transaction for potential fraud. The ""FcResponseCode"" provides valuable insights into the risk level associated with the specific transaction.
+The FcResponseCode provides The Kount result of the transaction.  These responses can be used in rule creation within the Kount platform to return a specified result when different risk scenarios are defined and met.
+Kount Result
+Meaning
+A
+Approved
+D
+Declined
+E
+Escala"
+https://developer.powertranz.com/docs/fcresponsecode,FcResponseCode,### Good to know !,
+https://developer.powertranz.com/docs/fcresponsecode,FcResponseCode,table,Kount Result | Meaning
+https://developer.powertranz.com/docs/fcresponsecode,FcResponseCode,table,A | Approved
+https://developer.powertranz.com/docs/fcresponsecode,FcResponseCode,table,D | Declined
+https://developer.powertranz.com/docs/fcresponsecode,FcResponseCode,table,E | Escalate
+https://developer.powertranz.com/docs/fcresponsecode,FcResponseCode,table,R | Review
+https://developer.powertranz.com/docs/fcscore,FcScore,,"""FcScore"" represents  the Kount ""Persona Score"" which defines the risk level associated with the transaction. It ranges from 0 to 99, with higher scores indicating a higher likelihood of fraud. The Persona Technology identifies direct and indirect links between transactions based on common attributes. Use the ""FcScore"" as a continuous measure of risk. For example, you might consider transactions with ""FcScore"" above a certain threshold (e.g., 70) as high-risk transactions.
+More information on Ko"
+https://developer.powertranz.com/docs/fcscore,FcScore,### Note !,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,,"Introduction
+This document is intended as a resource for developers seeking to integrate Powertranz payment processing functionalities into a merchant's website infrastructure. Tailored to technical audiences, this integration guide delves into the intricacies of a full 3DS integration method for executing 3DS e-commerce transactions.
+E-Commerce with 3D-Secure
+The Powertranz gateway supports EMV 3D-Secure versions 2.x for cardholder authentication and sends financial requests (authorization, sal"
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,# Introduction,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,# E-Commerce with 3D-Secure,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,# Device FingerPrinting,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,# Available endpoints,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,### Note !,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,# Transaction Flow,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,# Examples,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,### Requirements,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,## 1- Authorization request with 3DS2 Authentication (Frictionless),
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,### Browser Details Collection Sample (JavaScript),
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,### The payment completion request does not require PowerTranz-PowerTranzId and Powertranz-PowerTranzPassword values in the header,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,## 2- Authorization request with 3DS2 Authentication (Device FingerPrinting + Challenge),
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,### iFrame Creation,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,### Redirect,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,### Removal and Redirect,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,"### The payment completion request will be declined by default if the 3DS authentication is unsuccessful. Consequently, there is no need to initiate the payment completion if the  3DS authentication is unsuccessful.",
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/auth
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/sale
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,RiskMgmt | Non-financial transaction. Used for 3DS authentication only or to tokenize a card. | Non-financial | POST | <API Root>/api/riskmgmt
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,3DS2/Authenticate | This must be called only if device fingerprint is required | Financial | POST | <API Root>/api/3DS2/Authenticate
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,Payment | Payment Completion for3DS pre-authenticatedsale or authorizationtransactions. | Financial | POST | <API Root>/api/Payment
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,Capture | Capture a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,Refund | Refund a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,Void | Void an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,Step | Description
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,1.1 | The merchant web server displays the finalized shopping cart to the cardholder.
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,1.2 | The cardholder checks out.
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,"1.3 | The merchant collects the cardholder payment information, billing address,Browser Informationandpreferred challenge window size,  then sends an Auth, Sale, or RiskMgmt request with the 3DS flag enabled."
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,"1.4 | Using the card number provided in the request, Powertranz will inquire whether the card supports 3D-Secure. If it is, the system will also check issuer bank's capabilities and whether they require device fingerprinting.IsoResponseCode* returned in the response  will carry important information about next steps.3D0*: it means issuer completed 3DS authentication usingfrictionless flowand no further cardholder interaction is required.3D5*: This Response code mandates a request for device fingerprinting. after this step, issuer decides about frictionless or challenge flow.3D6*: this means issuer wants to continue with authentication using challenge fllow."
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,"1.4.1 | Device Fingerprinting (3D5)If you receive a 3D5 response, it means that the ACS server has requested a device fingerprinting/3DS Method. You will need to obtain the cardholder’s 3DS 2 device fingerprint and send this to the ACS server in a hidden iframe (more details about iFrame are described in the next section)."
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,"1.4.2 | After fingerprinting, 3DS2/Authenticate should be called to continue with 3DS 2.X authentication process. You should pass the SpiToken to the authenticate endpoint."
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,1.5 | The Powertranz 3DS server contacts the relevant Directory Server to obtain 3DS Authentication results.The Powertranz response will include an IsoResponseCode.
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,"1.5.1 | Frictionless flow (IsoResponseCode = 3D0)If the IsoResponseCode returned is 3D0, the transaction is considered frictionless and the authentication status will be present in the response message, meaning that 3DS2 authentication is completed."
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,"1.5.2 | Challenge flow (IsoResponseCode = 3D6)If a challenge flow is required by issuer bank, Powertranz will facilitate it by sending a Java Script code in ""RedirectData"" within the response. When passed on to the cardholder browser in an iFrame, cardholder browser will interact with issuer bank ACS."
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,"1.5.2.1 | The cardholder will be prompted to complete one or many challenges presented by the issuing bank ACS server and once the challenge is complete, the results will be posted back to Powertranz by issuer."
+https://developer.powertranz.com/docs/fpi-3ds,FPI 3DS,table,1.5.2.2 | Powertranz posts the result to MerchantResponseURL and merchant will remove the iFrame and present the cardholder with the final 3DS result.
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,,"If you opt for the FPI integration method during your account setup, please check below tables that outline expected response codes for successful API calls.
+FPI 3DS +Challenge flow
+Step
+Expected/Recommended Result
+Note
+1- Call  /api/Auth,Sale or RiskMgmt
+IsoResponseCode=
+3D5
+or
+3D1
+If you receive a different IsoResponseCode check the Response and Status Codes section for details.
+2- Call  /api/3DS2/Authenticate
+IsoResponseCode =
+3D6
+Challenge the cardholder
+3- Interpret response received  on Me"
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,# FPI 3DS +Challenge flow,
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,# FPI 3DS + Challenge flow + Device FingerPrint,
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,# FPI 3DS + Frictionless + Device FingerPrint,
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,# FPI 3DS + Frictionless,
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,# Subsequent Financial Transaction Management Calls,
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,"1- Call  /api/Auth,Sale or RiskMgmt | IsoResponseCode=3D5or3D1 | If you receive a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,2- Call  /api/3DS2/Authenticate | IsoResponseCode =3D6 | Challenge the cardholder
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,3- Interpret response received  on MerchantResponseURL | IsoResponseCode =3D0 | 
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,4- Analyze 3DS authentication Response | RiskManagement.ThreeDSecure.AuthenticationStatus RiskManagement.ThreeDSecure.Cavv RiskManagement.ThreeDSecure.ECI RiskManagement.ThreeDSecure.ResponseCode | Interpret the values returned and decide if you want to proceed with payment completion
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,"5- Call /api/Payment | IsoResponseCode=00, Approved=true | "
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,"1- Call  /api/Auth,Sale or RiskMgmt | IsoResponseCode=3D5or3D1 | If you receive a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,2- Call  /api/3DS2/Authenticate | IsoResponseCode =3D6 | Challenge the cardholder
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,3- Interpret response received  on MerchantResponseURL | IsoResponseCode =3D0 | 
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,4- Analyze 3DS authentication Response | RiskManagement.ThreeDSecure.AuthenticationStatus RiskManagement.ThreeDSecure.Cavv RiskManagement.ThreeDSecure.ECI RiskManagement.ThreeDSecure.ResponseCode | Interpret the values returned and decide if you want to proceed with payment completion
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,"5- Call /api/Payment | IsoResponseCode=00, Approved=true | If you receive Approvedfalseand a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,"1- Call  /api/Auth,Sale or RiskMgmt | IsoResponseCode=3D5or3D1 | If you receive a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,2- Call  /api/3DS2/Authenticate | IsoResponseCode =3D0 | 
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,3- Analyze 3DS authentication Response | RiskManagement.ThreeDSecure.AuthenticationStatus RiskManagement.ThreeDSecure.Cavv RiskManagement.ThreeDSecure.ECI RiskManagement.ThreeDSecure.ResponseCode | Interpret the values returned and decide if you want to proceed with payment completion
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,"4- Call /api/Payment | IsoResponseCode=00, Approved=true | If you receive Approvedfalseand a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,"1- Call  /api/Auth,Sale or RiskMgmt | IsoResponseCode=3D0or3D1 | If you receive a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,2- Analyze 3DS authentication Response | RiskManagement.ThreeDSecure.AuthenticationStatus RiskManagement.ThreeDSecure.Cavv RiskManagement.ThreeDSecure.ECI RiskManagement.ThreeDSecure.ResponseCode | Interpret the values returned and decide if you want to proceed with payment completion
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,"3- Call /api/Payment | IsoResponseCode=00, Approved=true | If you receive Approvedfalseand a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/fpi-calls,FPI calls,table,"3- Call  /api/Capture or /api/Refund or /api/Void | IsoResponseCode=00, Approved=true | If you receive Approvedfalseand a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/fraud-check-result,Fraud Check Result,,"Powertranz’s Fraud Check service main component uses Kount™ (third-party solution & partner), a highly rated fraud scoring engine.
+To use this service, a Kount account is required. Please
+contact Powertranz support
+.
+Currently FraudCheck Service is supported on SPI integration types only and following combinations are available:
+A FraudCheck request can be a standalone request initiated to the spi/RiskMgmt endpoint or part of a financial transaction (initiated to the spi/auth or spi/sale endpoin"
+https://developer.powertranz.com/docs/fraud-check-result,Fraud Check Result,### Note !,
+https://developer.powertranz.com/docs/glossary,Glossary,,"3DS
+3DS (Three-Domain Secure) is an authentication protocol used to add an additional layer of security for online card transactions. It involves three domains: the acquirer domain (the merchant and its bank), the issuer domain (the bank that issued the card), and the interoperability domain (the infrastructure that enables communication between the acquirer and issuer domains). 3DS helps reduce the risk of fraudulent transactions by requiring cardholders to authenticate themselves using a passw"
+https://developer.powertranz.com/docs/glossary,Glossary,# 3DS,
+https://developer.powertranz.com/docs/glossary,Glossary,# Hosted Payment Page (HPP),
+https://developer.powertranz.com/docs/glossary,Glossary,# Fraud Check,
+https://developer.powertranz.com/docs/glossary,Glossary,# CAVV,
+https://developer.powertranz.com/docs/glossary,Glossary,# Liability Shift,
+https://developer.powertranz.com/docs/glossary,Glossary,# ISO8583,
+https://developer.powertranz.com/docs/glossary,Glossary,# Issuing Bank,
+https://developer.powertranz.com/docs/glossary,Glossary,# Payment Gateway,
+https://developer.powertranz.com/docs/glossary,Glossary,# Acquirer,
+https://developer.powertranz.com/docs/glossary,Glossary,# CNP,
+https://developer.powertranz.com/docs/glossary,Glossary,# CVV2,
+https://developer.powertranz.com/docs/glossary,Glossary,# ECI,
+https://developer.powertranz.com/docs/glossary,Glossary,# EMV 3DS2,
+https://developer.powertranz.com/docs/glossary,Glossary,# 3DS1,
+https://developer.powertranz.com/docs/glossary,Glossary,# Authentication,
+https://developer.powertranz.com/docs/glossary,Glossary,# Authorization,
+https://developer.powertranz.com/docs/glossary,Glossary,# Sale,
+https://developer.powertranz.com/docs/glossary,Glossary,# Void,
+https://developer.powertranz.com/docs/glossary,Glossary,# Capture,
+https://developer.powertranz.com/docs/glossary,Glossary,# Refund,
+https://developer.powertranz.com/docs/glossary,Glossary,# Merchant Plug in (MPI),
+https://developer.powertranz.com/docs/glossary,Glossary,# Tokenization,
+https://developer.powertranz.com/docs/glossary,Glossary,# Directory Server (DS),
+https://developer.powertranz.com/docs/glossary,Glossary,# Authorization Control Server (ACS),
+https://developer.powertranz.com/docs/glossary,Glossary,# Device Fingerprint,
+https://developer.powertranz.com/docs/glossary,Glossary,# Enrolment,
+https://developer.powertranz.com/docs/glossary,Glossary,# Challenge Request,
+https://developer.powertranz.com/docs/glossary,Glossary,# Frictionless Flow,
+https://developer.powertranz.com/docs/glossary,Glossary,# Fraud Monitoring,
+https://developer.powertranz.com/docs/glossary,Glossary,# Merchant Category Code (MCC),
+https://developer.powertranz.com/docs/glossary,Glossary,# Chargeback,
+https://developer.powertranz.com/docs/glossary,Glossary,# Recurring Payments,
+https://developer.powertranz.com/docs/glossary,Glossary,# E-commerce Transactions,
+https://developer.powertranz.com/docs/glossary,Glossary,# PCI-DSS,
+https://developer.powertranz.com/docs/glossary,Glossary,# Acquirer Reference Number (ARN),
+https://developer.powertranz.com/docs/glossary,Glossary,# RRN,
+https://developer.powertranz.com/docs/glossary,Glossary,# Settlement,
+https://developer.powertranz.com/docs/glossary,Glossary,# BIN,
+https://developer.powertranz.com/docs/integration-types,Integration Types,,"Powertranz supports two primary integration methods. The table below summarizes and compares SPI and FPI.
+Type of     Integration
+When it is suitable to use
+SPI (Simple Payment Integration)
+You can quickly integrate 3D Secure functionality to your checkout page by utilizing SPI.
+SPI orchestrates all redirects and calls to necessary endpoints on your behalf and returns 3DS2 authentication results to your call back endpoint
+To elaborate more, the successful response received to your first SPI requ"
+https://developer.powertranz.com/docs/integration-types,Integration Types,### Note !,
+https://developer.powertranz.com/docs/integration-types,Integration Types,table,Type of     Integration | When it is suitable to use
+https://developer.powertranz.com/docs/integration-types,Integration Types,table,"SPI (Simple Payment Integration) | You can quickly integrate 3D Secure functionality to your checkout page by utilizing SPI.SPI orchestrates all redirects and calls to necessary endpoints on your behalf and returns 3DS2 authentication results to your call back endpointTo elaborate more, the successful response received to your first SPI request contains an HTML Form accompanied by JavaScript code that does the magic . You give control to SPI processing by injecting this code into an iFrame which resides within the cardholder's browser to initiate the subsequent steps.This code populates hidden form fields with required data and then submits the form to other endpoints to continue the process.All redirects happen in the background and interactions between cardholder browser will be managed by SPI.If authentication is successful, you will receive the response on your application."
+https://developer.powertranz.com/docs/integration-types,Integration Types,table,"FPI (Full Payment Integration) | You have more control over user experience while performing 3DS2 authentication if you choose FPI as integration type.You should collect required information from cardholder browser and submit it part of your request. Once you receive the response, you should call next endpoints based on FPI documentation and continue the process to finalize the authentication."
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,,"The ISO 8583 response code is returned in the IsoResponseCode response parameter following payment completion or an FPI authorization or sale. These codes represent the outcome of the financial transaction and are assigned in most cases by the issuing bank but can also be returned by the acquirer or the card network (e.g., Visa, Mastercard). Powertranz will not decline a financial authorization.
+The specific response codes can vary depending on the implementation and the financial institution in"
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,# Financial Transaction ISO Response Codes,
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,Response Code | Description
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,00 | Approved
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,01 | Refer to issuer
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,02 | Refer to issuer (special)
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,03 | Invalid merchant
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,04 | Pick-up card
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,05 | Do not honor
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,06 | Error
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,07 | Pick-up card (special)
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,08 | Honor with identification
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,09 | Request in progress
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,10 | Approved for partial amount
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,11 | VIP Approval
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,12 | Invalid transaction
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,13 | Invalid amount
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,14 | Card number does not exist
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,15 | No such issuer
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,"16 | Approved, update track 3"
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,17 | Customer cancellation
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,18 | Customer dispute
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,19 | Re-enter transaction
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,20 | Invalid response
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,21 | No action taken (no match)
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,22 | Suspected malfunction
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,23 | Unacceptable transaction fee
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,24 | File update not supported by receiver
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,25 | Unable to locate record
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,26 | Duplicate file update record
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,27 | File update field edit error
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,28 | File temporarily unavailable
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,29 | File update not successful
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,30 | Format error
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,31 | Issuer sign-off
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,32 | Completed partially
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,33 | Expired card
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,34 | Suspected fraud
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,35 | Card acceptor contact acquirer
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,36 | Restricted card
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,37 | Card acceptor call acquirer
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,38 | Allowable PIN tries exceeded
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,39 | No credit account
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,40 | Function not supported
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,41 | Pick-up card (lost card)
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,42 | No universal account
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,43 | Pick-up card (stolen card)
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,44 | No investment account
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,51 | Not sufficient funds
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,52 | No checking account
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,53 | No savings account
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,54 | Expired card
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,55 | Incorrect PIN
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,56 | No card record
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,57 | Transaction not permitted to card
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,58 | Transaction not permitted to card
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,59 | Suspected fraud
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,60 | Card acceptor contact acquirer
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,61 | Exceeds withdrawal limit
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,62 | Restricted card
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,63 | Security violation
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,64 | Original amount incorrect
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,65 | Activity count exceeded
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,66 | Card acceptor call acquirer
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,67 | Card pick up at ATM
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,68 | Response received too late
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,75 | Too many wrong PIN tries
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,76 | Previous message not found
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,77 | Data does not match original message
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,80 | Invalid date
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,81 | Cryptographic error in PIN
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,"82 | Incorrect CVV (Visa/Amex), Policy (MC)"
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,"83 | Unable to verify PIN (Visa/Amex), Fraud/Security (MC)"
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,84 | Invalid authorization life cycle
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,85 | No reason to decline
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,86 | PIN validation not possible
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,88 | Cryptographic failure
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,89 | Authentication failure
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,90 | Cutoff is in process
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,91 | Issuer or switch inoperative
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,92 | No routing path
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,93 | Violation of law
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,94 | Duplicate transmission
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,95 | Reconcile error
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,96 | System malfunction
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,97 | Format Error
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,98 | Host Unreachable
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,99 | Errored Transaction
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,N0 | Force STIP
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,N3 | Cash Service Not Available
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,N4 | Cash request exceeds issuer limit
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,N7 | Decline for CVV2 failure
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,P2 | Invalid biller information
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,P5 | PIN Change Unblock Declined
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,P6 | Unsafe PIN
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,XA | Forward to issuer
+https://developer.powertranz.com/docs/iso8583-response-codes,ISO8583 Response Codes,table,XD | Forward to issuer
+https://developer.powertranz.com/docs/isoresponsecode,IsoResponseCode,,(RiskManagement.IsoResponseCode)
+https://developer.powertranz.com/docs/kount,Kount,,"The Powertranz Fraud Control service main component uses a highly rated fraud scoring engine/service called Kount™
+(third-party solution & partner). The Kount service provides an additional layer of fraud prevention by using data from
+the payment that initiates the payment to conduct real time analysis on the transaction and to return a fraud response
+code and score used to identify the level of fraud risk for the transaction
+Kount supports two risk assessment approaches – the Persona Score and "
+https://developer.powertranz.com/docs/kount,Kount,### Note !,
+https://developer.powertranz.com/docs/kount,Kount,### Note !,
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,,"Liability shift holds significant importance within the framework of 3D Secure 2 (3DS2) authentication, impacting how financial responsibility is assigned for certain types of fraudulent online transactions. In essence, liability shift determines whether the merchant or the card issuer assumes the financial burden in cases of fraud. Please
+When transactions are effectively authenticated, you stand to benefit from the liability shift for certain MCC codes. It means you're less exposed to the fina"
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,# MasterCard,
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,# VISA & AMEX,
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,### Good to know !,
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,ECI | CAVV | 3DS Status | Description | Liability Shift
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,02 | Present | Y | Authentication successful by issuer | Yes (for certain MCC codes) *
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,01 | Present | A | Network stepped in for the authentication because issuer was not participating | Yes(for certain MCC codes)*
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,00 | Not Present | N | Authentication failedNot authenticatedTransaction denied | No
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,00 | Not Present | U | Authentication could not be performedTechnical or other Problem | No
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,00 | Not Present | R | Authentication rejected | No
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,ECI | CAVV | 3DS Status | Description | Liability Shift
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,05 | Present | Y | Authentication successful by issuer | Yes (for certain MCC codes)*
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,06 | Present | A | Network stepped in for the authentication because issuer was not participating | Yes (for certain MCC codes)*
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,07 | Not Present | N | Authentication failedNot authenticatedTransaction denied | No
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,07 | Not Present | U | Authentication could not be performedTechnical or other Problem | No
+https://developer.powertranz.com/docs/liability-shift,Liability Shift for Financial Transactions,table,07 | Not Present | R | Authentication rejected | No
+https://developer.powertranz.com/docs/maintenance-notice,Maintenance Notice,,Powertranz Technical Changes Effective July 14th 2025
+https://developer.powertranz.com/docs/merchant-managed-recurring-payments,Merchant Managed Recurring Payments,,"Implementing this option means the merchant will send all transactions when payment is required using the RecurringInitial and Recurring parameters. There is no schedule stored in Powertranz and there are no notifications as the recurrences are handled by the merchant.
+Implementing Merchant Managed Recurring
+The initial transaction to start the schedule whether merchant or Powertranz managed can be 3DS authenticated using the SPI /auth or /sale endpoints but the subsequent transactions are proce"
+https://developer.powertranz.com/docs/merchant-managed-recurring-payments,Merchant Managed Recurring Payments,# Implementing Merchant Managed Recurring,
+https://developer.powertranz.com/docs/merchant-managed-recurring-payments,Merchant Managed Recurring Payments,## Recurring Object,
+https://developer.powertranz.com/docs/merchant-managed-recurring-payments,Merchant Managed Recurring Payments,## Sample Requests,
+https://developer.powertranz.com/docs/merchant-tokenization,Merchant Tokenization,,"Merchant tokenization involves substituting sensitive payment data, specifically credit or debit card numbers, with tokens on the merchant's side of the transaction.
+The token is used for various purposes within the merchant's environment, such as processing transactions, storing customer profiles, and managing recurring payments."
+https://developer.powertranz.com/docs/merchant-tokenization-with-powertranz,Merchant Tokenization with Powertranz,,"By utilizing the ""/RiskMgmt"" endpoint, you can tokenize a card (PAN) by setting the Tokenize flag to true in your request message. This enables you to securely retain the PAN token within your system.  Later, you can use this ""PanToken"" to send Authentication (3DS2) or Financial (Payment) requests to Powertranz without sending expiry date or CVV2 values. This is suitable for use cases such as Recurring Billing, Guest Checkout, Adding a Card to digital wallet or situations where your business nec"
+https://developer.powertranz.com/docs/merchant-tokenization-with-powertranz,Merchant Tokenization with Powertranz,### Good to Know !,
+https://developer.powertranz.com/docs/merchant-tokenization-with-powertranz,Merchant Tokenization with Powertranz,### Note !,
+https://developer.powertranz.com/docs/npa-support-in-powertranz,NPA support in Powertranz,,"Powertranz allows merchants to perform NPA transaction by calling ""/RiskMgmt"" endpoint and setting proper values in the request.
+If you want to perform NPA, for example add a card to a Wallet application, you should consider sending below values in your request message to ""/RiskMgmt"".
+JSON
+""TotalAmount"": 0.0,
+""ChallengeIndicator"": ""04"",
+""AuthenticationIndicator"": ""04"",
+""MessageCategory"": ""02"" (MessageCategory will default to 02 if TotalAmount is 0 or not sent)
+📘
+Good to know !
+You can use Tokeni"
+https://developer.powertranz.com/docs/npa-support-in-powertranz,NPA support in Powertranz,### Good to know !,
+https://developer.powertranz.com/docs/npa-transaction,NPA Transaction,,"The 3DS2 protocol enables cardholder authentication using its infrastructure without the need for an actual financial transaction. These kinds of transactions are known as Non-Payment Authentications (NPA). Here are some use cases :
+Account Management:
+When a cardholder accesses their account or profile on a merchant's website or app for non-payment purposes, such as updating personal information, changing settings, or managing preferences. This could include activities like updating contact det"
+https://developer.powertranz.com/docs/persona-exclusion,Persona Exclusion,,"""Persona Exclusions"" is a feature within Kount's Fraud Control system that allows users to exclude specific IP addresses, email addresses or billing addresses from the Persona risk assessment process. This can help fine-tune the risk assessment by excluding known entities that might be skewing the results or are determined to be safe.
+Persona Exclusions tab under Fraud Control->Link Exclusions, excludes an IP or Email address from the Persona risk assessment.
+Kount Portal - Persona Exclusion"
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,,"To start a Powertranz managed recurring transaction, you should send an initial financial transaction flagged as recurring, along with a recurring schedule contained in the request.
+On each  recurring cycle you will charge the cardholder the same amount as the initial amount and please note that
+you can not change this amount once you setup a recurring transaction
+.
+Through this guide, “Recurring Schedule” refers to the full group of scheduled recurrences and “Recurring Cycle” refers to the inst"
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,# Setting up Powertranz Managed Recurring,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,## Webhook URL,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,### Note !,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,## Recurring Object,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,## Sample Request,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,## Sample Recurring Notifications,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,### Notification sample - StartDate is Current Date (sale endpoint),
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,### Notification sample - StartDate is Future Date (Auth endpoint),
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,# Managing Recurring Transactions,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,## Cancelling a Recurring Cycle - Powertranz Initiated,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,## Cancelling a Recurring Schedule - Merchant Initiated,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,### Sample Recurring Cancellation Request,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,### Sample Recurring Cancellation Response,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,### Sample Recurring Cancellation Notification,
+https://developer.powertranz.com/docs/powertranz-managed-recurring-transactions,Powertranz Managed Recurring Transactions,### Important Note,
+https://developer.powertranz.com/docs/putting-all-together,Analyze API response,,"In this section, we aim to create a general guideline about how to determine if a 3DS authentication was successful and if you can proceed with payment completion. If you do not use FraudCheck service, this determination is reliant on three key factors: the ""3DS Authentication Status,"" the ""ECI value,"" and the ""IsoResponseCode.""
+Essentially, this process can be broken down into two steps. First, you check the outcome of the 3DS authentication and subsequently, based on your risk tolerance, you m"
+https://developer.powertranz.com/docs/putting-all-together,Analyze API response,# What to Do After an Unsuccessful/high risk Authentication ?,
+https://developer.powertranz.com/docs/putting-all-together,Analyze API response,### Note !,
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,,"When the Powertranz managed recurrences run on the defined schedule, a notification will be sent to the webhook URL provided during setup. you should analyze the response codes and decide about next steps.
+Here is a table with possible response codes with details about them.
+ResponseCode
+Description
+Note
+R0
+Recurrence successful.
+Initial
+or
+subsequent
+recurrence is successful and
+PaymentResponse.IsoResponseCode=00
+shows the financial transaction is approved.
+R1
+Managed recurring setup successful"
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,## Samples,
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,### Recurrence successful,
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,### Managed recurring setup successful,
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,### Recurrence successful for last execution. Recurrence is expiring,
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,### Recurrence was not approved,
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,### Recurrence was not approved and further recurrences are expired,
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,"### Recurrence was not approved, further attempts not allowed and recurring cycle is cancelled",
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,"### Recurrence was not approved, further attempts not allowed and recurring cycle is skipped",
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,### Recurring error. Initial recurring failed as first notification was not successful,
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,### Recurring cancellation successful.,
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,ResponseCode | Description | Note
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,R0 | Recurrence successful. | Initialorsubsequentrecurrence is successful andPaymentResponse.IsoResponseCode=00shows the financial transaction is approved.
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,"R1 | Managed recurring setup successful. | Your recurring transaction setup is successful. You will receive this response code when you set up recurring transaction using Auth or /SPI/Auth endpoint with a StartDate in the future. Please note, Payment Response will not be provided. Your Authorization transaction was approved but was not captured."
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,R4 | Recurrence successful for last execution. Recurrence is expiring. | This is your last recurrence andPaymentResponse.IsoResponseCodeshows your financial transaction results. Your recurring transaction last cycle has been completed.
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,RD0 | Recurrence was not approved. | Subsequentrecurrence was processed but financial transaction was not approved. please checkPaymentResponse.IsoResponseCodeto find out more about the reason for decline.
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,RD1 | Recurrence was not approved. Further recurrences are expired. | This is your last recurrence. allattemptson your last recurrent transaction were declined. please checkPaymentResponse.IsoResponseCodeto find out more about the reason for decline.
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,RD2 | Recurrence was not approved. Further attempts not allowed and recurring cycle is cancelled. | This is your last recurrence. allattemptson your recurring transaction were declined.please checkPaymentResponse.IsoResponseCodeto find out more about the reason for decline. your recurrency is Canceled.
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,RD3 | Recurrence was not approved. Further attempts not allowed and recurring cycle is skipped. | Allattemptsonthisrecurring transaction were declined. Please checkPaymentResponse.IsoResponseCodeto find out more about the reason for decline. your recurrency is active and will be processed on next cycle.
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,RE | Recurring error. Initial recurring failed as first notification was not successful. | Your financial transaction will be reversed and recurring setup is not successful  .This error code will be sent inAPI responseto your first call ( to setup recurring) if your webhook endpoint times out.  To acknowledge notifications a HTTP 200 is  expected from your webhook endpoint. Additional details in Errors object
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,RE | Recurring error | Your recurring transaction is not successful . Please contact Powertranz support team. Additional details in Errors object.
+https://developer.powertranz.com/docs/recurring-notification-response-codes,Recurring Notification Response Codes,table,R5 | Recurring canceled | Recurring cancellation was successful.
+https://developer.powertranz.com/docs/recurring-transactions,Recurring Transactions,,"Recurring payments typically refer to transactions that occur on a regular pre-arranged schedule and is agreed upon between the cardholder and the merchant. Powertranz offers two different methods for merchants to submit transactions for recurring payments.
+Powertranz Managed Recurring
+Powertranz managed recurring is where the merchant sends a managed recurring request with details for the initial transactions as well as the desired recurring schedule. Once the request is received, validated and"
+https://developer.powertranz.com/docs/recurring-transactions,Recurring Transactions,# Powertranz Managed Recurring,
+https://developer.powertranz.com/docs/recurring-transactions,Recurring Transactions,# Merchant Managed Recurring,
+https://developer.powertranz.com/docs/responsecode,ResponseCode,,"ResponseCode
+in the FraudCheck object will showcase the result of the Kount FraudCheck request.
+A completed Kount request will carry a response of
+FC0
+. A timeout or error during the Kount process will be reflected in the ResponseCode and the Errors object array."
+https://developer.powertranz.com/docs/risk-assesment,Risk Assesment,,"Kount's risk assessment approaches, specifically the Persona Score and Omniscore, are used to evaluate the risk associated with a transaction or user and help businesses make informed decisions about whether to accept, reject, or review a transaction.
+Persona Score:
+A Persona is created from a combination of data elements received for a transaction or group of transactions.
+Each transaction is examined against Kount's entire customer base of transactional data in search of linked
+data elements, "
+https://developer.powertranz.com/docs/risk-assesment,Risk Assesment,## Persona Score:,
+https://developer.powertranz.com/docs/risk-assesment,Risk Assesment,## Omni Score,
+https://developer.powertranz.com/docs/risk-assesment,Risk Assesment,### Note !,
+https://developer.powertranz.com/docs/rules-and-rulesets,Rules and Rulesets,,"Kount Rules
+Kount Rules are predefined conditions or criteria that are used to evaluate and analyze various aspects of an online transaction or activity. These rules are created based on specific patterns, behaviors, or characteristics associated with fraudulent or suspicious actions. Each rule is designed to trigger an alert or action if certain conditions are met during the processing of a transaction. For example, a rule might be set to flag transactions originating from a specific geographic"
+https://developer.powertranz.com/docs/rules-and-rulesets,Rules and Rulesets,## Kount Rules,
+https://developer.powertranz.com/docs/rules-and-rulesets,Rules and Rulesets,## Kount Rulesets,
+https://developer.powertranz.com/docs/rules-and-rulesets,Rules and Rulesets,### Note !,
+https://developer.powertranz.com/docs/rules-and-rulesets,Rules and Rulesets,## Modifying or Adjusting existing Kount Rules,
+https://developer.powertranz.com/docs/rules-and-rulesets,Rules and Rulesets,## Add New Kount Rule,
+https://developer.powertranz.com/docs/rules-and-rulesets,Rules and Rulesets,### Important,
+https://developer.powertranz.com/docs/rules-and-rulesets,Rules and Rulesets,### Online Resource,
+https://developer.powertranz.com/docs/setup,Setup,,"Setting up Kount involves several steps .
+Contact the Powertranz Business Development team:
+Begin by reaching out to business development team. Discuss your business needs, goals, number of transactions and other details. They can guide you through the setup process and provide you with the necessary documentation and resources. They will setup a merchant/Kount ID for you on Kount platform.
+📘
+Note !
+The Business Development team will request you to provide an email address that can be
+configured"
+https://developer.powertranz.com/docs/setup,Setup,### Note !,
+https://developer.powertranz.com/docs/setup,Setup,### Note !,
+https://developer.powertranz.com/docs/setup,Setup,### Important,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,,"Introduction
+This document is intended as a resource for developers seeking to integrate Powertranz payment processing functionalities into a merchant's website infrastructure. Tailored to technical audiences, this integration guide delves into the intricacies of a simplified 3DS integration method optimized for executing 3DS e-commerce transactions.
+E-Commerce with 3D-Secure
+The Powertranz gateway supports EMV 3D-Secure versions 2.x for cardholder authentication and sends financial requests (au"
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,# Introduction,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,# E-Commerce with 3D-Secure,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,# Available endpoints,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,# Example,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,## Presenting the cardholder with the RedirectData,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,# What's next?,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header.,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,"### The payment completion request will be declined by default if the 3DS authentication is unsuccessful. Consequently, there is no need to initiate the payment completion if the 3DS authentication is unsuccessful.",
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,RiskMgmt | Non-financial transaction. Used for 3DS authentication only or to tokenize a card. | Non-financial | POST | <API Root>/api/spi/riskmgmt
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,Payment | Payment Completion for3DS pre-authenticatedsale or authorizationtransactions. | Financial | POST | <API Root>/api/spi/payment
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,Void | Voids an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,Step | Description
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,1.1 | The merchant web server displays the finalized shopping cart to the cardholder.
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,1.2 | The cardholder checks out.
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,"1.3 | The merchant collects the cardholder payment information and sends an Auth, Sale, or RiskMgmt request (that includes the relevant cardholder and payment details) with the 3DS flag enabled."
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,"1.4 | The Powertranz server authenticates the request coming from the merchant, generates a SpiToken, and replies to the merchant server withRedirectDataand an IsoResponseCode of SP4.  If the request does not pass basic validation an error response will be returned."
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,"1.5 | The RedirectData can be found within the response received from the Auth/Sale/RiskMgmt endpoint. The response received contains an HTML form accompanied by JavaScript code. This code is then injected into an iFrame  which resides within the cardholder's browser, to initiate the subsequent steps .The iFrame, functioning within the cardholder's browser, interacts with PowerTranz and the appropriate 3DS servers, depending on the specific type of 3DS authentication that is necessary. Throughout this process, there are two potential scenarios: a fully ""Frictionless"" flow or the presentation of a challenge window (known as the Challenge flow) to the cardholder. Once the process is successfully completed, the iFrame is redirected to the MerchantResponseUrl, effectively restoring control of the flow to the Merchant application. For a practical example and code implementation, please consult theRecipe Section."
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,1.6 | Powertranz responds with the 3DS authentication result to the merchant server via the cardholder browser. Note that this is not a financial transaction and is the result of the 3DS authentication only. If the card does not support 3DS authentication an isoResponseCode of SP1 will be returned .
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,"1.7 | Based on the response, the merchant determines if they want to proceed with payment completion. If the merchant chooses to proceed with the transaction, a payment completion is sent using the SpiToken and sending a Payment request. The payment completion needs to be sent within 5 minutes. After 5 minutes, the SpiToken will be unavailable. The authorization request is then sent from the PowerTranz server to the processor and to the issuing bank."
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,1.8 | Powertranz returns the Auth/Sale payment response to the merchant server.
+https://developer.powertranz.com/docs/spi-3ds-1,SPI-3DS,table,"1.9 | The merchant server then displays the final results to the cardholder browser. If the merchant originally called a Sale, the financial transaction is now complete, and then, following settlement (not controlled by PowerTranz), the cardholder will be billed, and the merchant account will be credited. If the merchant called an Auth, there will be a hold on funds, but a Capture must be sent when the merchant is ready to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,,"Introduction
+This document is intended as a resource for developers  to integrate Powertranz into a merchant's website . Tailored to technical audiences, this integration guide explains details about simplified 3DS integration method optimized for executing 3DS e-commerce transactions  with Fraud Check support as an additional security layer.
+E-Commerce with 3D-Secure and Fraud Check support
+The Powertranz gateway supports EMV 3D-Secure versions 2.x for cardholder authentication, and sends finan"
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,# Introduction,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,# E-Commerce with 3D-Secure and Fraud Check support,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,# Available endpoints,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,# Example,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,### Requirements,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,## Presenting the cardholder with the RedirectData,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,# What's next?,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header.,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,"### The payment completion request will be declined by default if the 3DS authentication is unsuccessful. Consequently, there is no need to initiate the payment completion if the  3DS authentication is unsuccessful.",
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,"### The payment completion request will be declined by default if the FCResponseCode is D (Declined). Consequently, there is no need to initiate the payment completion if the Fraud Check is unsuccessful.",
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,RiskMgmt | Non-financial transaction. Used for 3DS authentication only or to tokenize a card. | Non-financial | POST | <API Root>/api/spi/riskmgmt
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,Payment | Payment Completion for3DS pre-authenticatedsale or authorizationtransactions. | Financial | POST | <API Root>/api/spi/payment
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,Void | Void an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,Step | Description
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,1.1 | The merchant web server displays the finalized shopping cart to the cardholder.
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,1.2 | The cardholder checks out.
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,"1.3 | The merchant sends an Auth, Sale, or RiskMgmt request to the PowerTranz server with the 3DS and FraudCheck flag enabled."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,"1.4 | The Powertranz server, authenticates and validates the request coming from the merchant, generates a SpiToken, and replies to the merchant server withRedirectDataand an IsoResponseCode of SP4. If the request does not pass basic validation an error response will be returned."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,"1.5 | The RedirectData can be found within the response received from the Auth/Sale/RiskMgmt endpoint. The response received contains an HTML form accompanied by JavaScript code. This code is then injected into an iFrame  which resides within the cardholder's browser, to initiate the subsequent steps .The iFrame, functioning within the cardholder's browser ,facilitates fraud check and interacts with PowerTranz and appropriate 3DS servers, depending on each step and specific type of 3DS authentication.Throughout this process, there are two potential authentication scenarios: a fully ""Frictionless"" flow or the presentation of a challenge window (known as the Challenge flow) to the cardholder. Once the process is successfully completed, the iFrame is redirected to the MerchantResponseUrl, effectively restoring control of the flow to the Merchant application. For a practical example and code implementation, please consult theRecipe Section."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,1.6 | Powertranz responds with the 3DS authentication and FraudCheck results to the merchant server via the cardholder browser. Note that this is not a financial transaction and is the result of the 3DS authentication and FraudCheck only.If the card does not support 3DS authentication an isoResponseCode of SP1 will be returned. If the FraudCheck is not successful ( Suspected Fraud ) the 3DS authentication will not be performed and the FraudCheck only result will be returned to the merchant server.
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,"1.7 | Based on the response, the merchant determines if they want to proceed with payment completion. If the merchant chooses to proceed with the transaction, a payment completion is sent using the SpiToken and sending a Payment request. The payment completion needs to be sent within 5 minutes. After 5 minutes, the SpiToken will be unavailable. The authorization request is then sent from the Powertranz server to the processor and to the issuing bank."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,1.8 | Powertranz returns the Auth/Sale payment response to the merchant server.
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-1,SPI-3DS-Fraud Check,table,"1.9 | The merchant server then displays the final results to the cardholder browser. If the merchant originally called a Sale, the financial transaction is now complete, and then, following settlement (not controlled by PowerTranz), the cardholder will be billed, and the merchant account will be credited. If the merchant called an Auth, there will be a hold on funds, but a Capture must be sent when the merchant is ready to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,,"Introduction
+This document is intended as a resource for developers  to integrate Powertranz into a merchant's website . Tailored to technical audiences, this integration guide explains details about the simplified 3DS integration method optimized for executing 3DS e-commerce transactions via HPP with Fraud Check support, as an additional security layer.
+E-Commerce with 3D-Secure and HPP support + Fraud Check
+The Powertranz gateway supports EMV 3D-Secure versions 2.x for cardholder authenticatio"
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,# Introduction,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,# E-Commerce with 3D-Secure and HPP support + Fraud Check,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,# Available endpoints,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,# Example,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,### Requirements,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,### Important!,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,## Presenting the cardholder with the RedirectData,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,# What's next?,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,"### The payment completion request will be declined by default if the 3DS authentication is unsuccessful. Consequently, there is no need to initiate the payment completion if the  3DS authentication is unsuccessful.",
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,"### The payment completion request will be declined by default if the FCResponseCode is D (Declined). Consequently, there is no need to initiate the payment completion if the Fraud Check is unsuccessful.",
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,RiskMgmt | Non-financial transaction. Used for 3DS authentication only or to tokenize a card. | Non-financial | POST | <API Root>/api/spi/riskmgmt
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,"Payment | Payment Completion for
+3DS pre-authenticated
+sale or authorization
+transactions. | Financial | POST | <API Root>/api/spi/payment"
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,Void | Void an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,Step | Description
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,1.1 | The merchant web server displays the finalized shopping cart to the cardholder.
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,1.2 | The cardholder checks out.
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,"1.3 | The merchant sends an Auth, Sale, or RiskMgmt request to the PowerTranz server with the 3DS and FraudCheck flag enabled, which includes ahosted  page set and name. The relevant cardholder and payment details will be collected on the hosted page."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,"1.4 | The Powertranz server, authenticates and validates the request coming from the merchant, generates a SpiToken, and replies to the merchant server withRedirectDataand an IsoResponseCode of SP4. If the request does not pass basic validation an error response will be returned."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,"1.5 | The RedirectData can be found within the response received from the Auth/Sale/RiskMgmt endpoint. The response received contains an HTML form accompanied by JavaScript code. This code is then injected into an iFrame  which resides within the cardholder's browser, to initiate the subsequent steps .The iFrame, functioning within the cardholder's browser displays the HPP form,facilitates Fraud Check, interacts with Powertranz and appropriate 3DS servers, depending on each step and specific type of 3DS authentication.Throughout this process, there are two potential authentication scenarios: a fully ""Frictionless"" flow or the presentation of a challenge window (known as the Challenge flow) to the cardholder. Once the process is successfully completed, the iFrame is redirected to the MerchantResponseUrl, effectively restoring control of the flow to the Merchant application. For a practical example and code implementation, please consult theRecipe Section."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,1.6 | Powertranz responds with the 3DS authentication and FraudCheck results to the merchant server via the cardholder browser. Note that this is not a financial transaction and is the result of the 3DS authentication and FraudCheck only. If the card does not support 3DS authentication an isoResponseCode of SP1 will be returned .If the FraudCheck is not successful ( Suspected Fraud ) the 3DS authentication will not be performed and the FraudCheck only result will be returned to the merchant server.
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,"1.7 | Based on the response, the merchant determines if they want to proceed with payment completion. If the merchant chooses to proceed with the transaction, a payment completion is sent using the SpiToken and sending a Payment request. The payment completion needs to be sent within 5 minutes. After 5 minutes, the SpiToken will be unavailable. The authorization request is then sent from the PowerTranz server to the processor and to the issuing bank."
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,1.8 | Powertranz returns the Auth/Sale payment response to the merchant server.
+https://developer.powertranz.com/docs/spi-3ds-fraud-check-hpp-1,SPI-3DS-Fraud Check-HPP,table,"1.9 | The merchant server then displays the final results to the cardholder browser. If the merchant originally called a Sale, the financial transaction is now complete, and then, following settlement (not controlled by Powertranz), the cardholder will be billed, and the merchant account will be credited. If the merchant called an Auth, there will be a hold on funds, but a Capture must be sent when the merchant is ready to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,,"Introduction
+This document is intended as a resource for developers seeking to integrate Powertranz payment processing functionalities into a merchant's website infrastructure. Tailored to technical audiences, this integration guide delves into the intricacies of a simplified 3DS integration method optimized for executing 3DS e-commerce transactions via HPP
+E-Commerce with 3D-Secure and HPP support
+The Powertranz gateway supports EMV 3D-Secure versions 2.x for cardholder authentication and sends"
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,# Introduction,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,# E-Commerce with 3D-Secure and HPP support,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,# Available endpoints,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,# Example,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,### Note!,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,### Important!,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,## Presenting the cardholder with the RedirectData,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,# What's next?,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,"### The payment completion request will be declined by default if the 3DS authentication is unsuccessful. Consequently, there is no need to initiate the payment completion if the  3DS authentication is unsuccessful.",
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,RiskMgmt | Non-financial transaction. Used for 3DS authentication only or to tokenize a card. | Non-financial | POST | <API Root>/api/spi/riskmgmt
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,"Payment | Payment Completion for
+3DS pre-authenticated
+sale or authorization
+transactions. | Financial | POST | <API Root>/api/spi/payment"
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,Void | Void an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,Step | Description
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,1.1 | The merchant web server displays the finalized shopping cart to the cardholder.
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,1.2 | The cardholder checks out.
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,"1.3 | The merchant sends an Auth, Sale, or RiskMgmt request to the PowerTranz server with the 3DS flag enabled, which includes ahosted  page set and name.The relevant cardholder and payment details will be collected on the hosted page."
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,"1.4 | The PowerTranz server authenticates the request coming from the merchant, generates a SpiToken, and replies to the merchant server withRedirectDataand an IsoResponseCode of SP4.. If the request does not pass basic validation an error response will be returned."
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,"1.5 | The RedirectData can be found within the response received from the Auth/Sale/RiskMgmt endpoint. The response received contains an HTML form accompanied by JavaScript code. This code is then injected into an iFrame  which resides within the cardholder's browser, to initiate the subsequent steps .The iFrame, functioning within the cardholder's browser,  displays the HPP form, interacts with PowerTranz and the appropriate 3DS servers, depending on the specific type of 3DS authentication that is necessary.  Throughout this process, there are two potential scenarios: a fully ""Frictionless"" flow or the presentation of a challenge window (known as the Challenge flow) to the cardholder. Once the process is successfully completed, the iFrame is redirected to the MerchantResponseUrl, effectively restoring control of the flow to the Merchant application. For a practical example and code implementation, please consult theRecipe Section."
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,1.6 | Powertranz responds with the 3DS authentication result to the merchant server via the cardholder browser. Note that this is not a financial transaction and is the result of the 3DS authentication only.If the card does not support 3DS authentication an isoResponseCode of SP1 will be returned .
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,"1.7 | Based on the response, the merchant determines if they want to proceed with payment completion. If the merchant chooses to proceed with the transaction, a payment completion is sent using the SpiToken and sending a Payment request. The payment completion needs to be sent within 5 minutes. After 5 minutes, the SpiToken will be unavailable. The authorization request is then sent from the PowerTranz server to the processor and to the issuing bank."
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,1.8 | Powertranz returns the Auth/Sale payment response to the merchant server.
+https://developer.powertranz.com/docs/spi-3ds-hpp-1,SPI-3DS-HPP,table,"1.9 | The merchant server then displays the final results to the cardholder browser. If the merchant originally called a Sale, the financial transaction is now complete, and then, following settlement (not controlled by PowerTranz), the cardholder will be billed, and the merchant account will be credited. If the merchant called an Auth, there will be a hold on funds, but a Capture must be sent when the merchant is ready to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,,"If you opt for the SPI integration method during your account setup, please check below tables that outline expected response codes for successful API calls.
+SPI 3DS
+Step
+Expected/Recommended Result
+Note
+1- Call /api/spi/Auth,Sale or RiskMgmt
+IsoResponseCode=SP4
+If you receive a different IsoResponseCode check the Response and Status Codes section for details.
+2- Interpret response received on MerchantResponseURL
+IsoResponseCode = 3D0 or 3D1
+If IsoResponseCode=3D1 , 3DS2 is not supported for thi"
+https://developer.powertranz.com/docs/spi-calls,SPI calls,# SPI 3DS,
+https://developer.powertranz.com/docs/spi-calls,SPI calls,# SPI 3DS Fraud Check,
+https://developer.powertranz.com/docs/spi-calls,SPI calls,# SPI 3DS HPP,
+https://developer.powertranz.com/docs/spi-calls,SPI calls,# SPI 3DS Fraud Check HPP,
+https://developer.powertranz.com/docs/spi-calls,SPI calls,# SPI HPP,
+https://developer.powertranz.com/docs/spi-calls,SPI calls,# SPI Fraud Check,
+https://developer.powertranz.com/docs/spi-calls,SPI calls,# SPI Call Center Fraud Check,
+https://developer.powertranz.com/docs/spi-calls,SPI calls,# Subsequent Financial Transaction Management Calls,
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"1- Call /api/spi/Auth,Sale or RiskMgmt | IsoResponseCode=SP4 | If you receive a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"2- Interpret response received on MerchantResponseURL | IsoResponseCode = 3D0 or 3D1 | If IsoResponseCode=3D1 , 3DS2 is not supported for this card. Transaction with this card is considered
+as non secure.
+If you received a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"3- Analyze 3DS authentication Response | RiskManagement.ThreeDSecure.AuthenticationStatus RiskManagement.ThreeDSecure.Cavv
+RiskManagement.ThreeDSecure.ECI RiskManagement.ThreeDSecure.ResponseCode | Interpret the values returned and decide if you want to proceed with payment completion"
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"4- Call /api/spi/Payment | IsoResponseCode=00 , Approved=true | If you receive Approved false and a different IsoResponseCode check the Response and Status Codes
+section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"1- Call  /api/spi/Auth,Sale or RiskMgmt | IsoResponseCode=SP4 | If you receive a different IsoResponseCode check the Response and Status Codes section for details"
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"2- Interpret response received  on MerchantResponseURL | IsoResponseCode = 3D0 or 3D1RiskManagement.FraudCheck.ResponseCode = FC0RiskManagement.FraudCheck.FcResponseCode <> D | If IsoResponseCode=3D1, 3DS2 is not supported for this card. Transaction with this card is considered non-secure If you received a different IsoresponseCode check the Response and Status Codes section for details .If FCResponseCode=D the 3DS process will not complete  and payment Completion will not be allowed .If Kount process times/errors out, the 3DS authentication will be processed."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,3- Analyze 3DS Authentication Response and Fraud Check Results | RiskManagement.ThreeDSecure.AuthenticationStatusRiskManagement.ThreeDSecure.CavvRiskManagement.ThreeDSecure.ECIRiskManagement.ThreeDSecure.ResponseCodeRiskManagement.FraudCheck.ResponseCodeRiskManagement.FraudCheck.FcResponseCodeRiskManagement.FraudCheck.FcScore | Interpret the values returned and decide if you want to proceed with payment completion
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"4- Call /api/spi/Payment | IsoResponseCode=00 , Approved=true | If you receive Approved false and a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,IsoResponseCode=SP4 | IsoResponseCode=SP4 | If you receive a different IsoResponseCode check the Response and Status Codes section for details
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"2- Interpret response received  on MerchantResponseURL | IsoResponseCode=3D0 or 3D1 | If IsoResponseCode=3D1 , 3DS2 is not supported for this card. Transaction with this card is considered as non secure.
+If you received a  different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,3-  Analyze 3DS authentication Response | RiskManagement.ThreeDSecure.AuthenticationStatus RiskManagement.ThreeDSecure.Cavv RiskManagement.ThreeDSecure.ECI RiskManagement.ThreeDSecure.ResponseCode | Interpret the values returned and decide if you want to proceed with payment completion
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"4- Call /api/spi/Payment | IsoResponseCode=00 , Approved=true | If you receive Approved false and a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"1- Call  /api/spi/Auth,Sale or RiskMgmt | IsoResponseCode=SP4 | If you receive a different IsoResponseCode check the Response and Status Codes section for details"
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"2- Interpret response received  on MerchantResponseURL | IsoResponseCode = 3D0 or 3D1RiskManagement.FraudCheck.ResponseCode = FC0RiskManagement.FraudCheck.FcResponseCode <> D | If IsoResponseCode=3D1, 3DS2 is not supported for this card. Transaction with this card is considered non-secure If you received a different IsoresponseCode check the Response and Status Codes section for details .If FCResponseCode=D the 3DS process will not complete  and payment Completion will not be allowed. If Kount process times/errors out, the 3DS authentication will be processed."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,3- Analyze 3DS Authentication Response and Fraud Check Results | RiskManagement.ThreeDSecure.AuthenticationStatusRiskManagement.ThreeDSecure.CavvRiskManagement.ThreeDSecure.ECIRiskManagement.ThreeDSecure.ResponseCodeRiskManagement.FraudCheck.ResponseCodeRiskManagement.FraudCheck.FcResponseCodeRiskManagement.FraudCheck.FcScore | Interpret the values returned and decide if you want to proceed with payment completion
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"4- Call /api/spi/Payment | IsoResponseCode=00 , Approved=true | If you receive Approved false and a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"1- Call /api/spi/Auth,Sale or RiskMgmt | IsoResponseCode=SP4 | If you receive a different IsoResponseCode check the Response and Status Codes section for details"
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,2- Interpret response received  on MerchantResponseURL | IsoResponseCode = HP0 | 
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"3- Call  /api/spi/Payment | IsoResponseCode=00 , Approved=true | If you receive Approved false and a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"1- Call to /api/spi/Auth,Sale or RiskMgmt | IsoResponseCode=SP4 | If you receive a different IsoResponseCode check the Response and Status Codes section for details"
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"2- Interpret response received  on MerchantResponseURL | IsoResponseCode = 3D0 or 3D1RiskManagement.FraudCheck.ResponseCode = FC0RiskManagement.FraudCheck.FcResponseCode <> D | If IsoResponseCode=3D1, 3DS2 is not supported for this card. Transaction with this card is considered non-secure. If you received a different IsoresponseCode check the Response and Status Codes section for details.If FCResponseCode=D the 3DS process will not complete and payment Completion will not be allowed.If Kount process times/errors out, the 3DS authentication will be processed."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,3-  Analyze 3DS Authentication Response and Fraud Check Results | RiskManagement.ThreeDSecure.AuthenticationStatusRiskManagement.ThreeDSecure.CavvRiskManagement.ThreeDSecure.ECIRiskManagement.ThreeDSecure.ResponseCodeRiskManagement.FraudCheck.ResponseCodeRiskManagement.FraudCheck.FcResponseCodeRiskManagement.FraudCheck.FcScore | Interpret the values returned and decide if you want to proceed with payment completion
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"4- Call to /api/spi/Payment | IsoResponseCode=00 , Approved=true | If you receive Approved false and a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"1- Call  /api/spi/Auth,Sale or RiskMgmt | IsoResponseCode=FC0 | If you receive a different IsoResponseCode check the Response and Status Codes section for details"
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,2- Interpret response received  on MerchantResponseURL | RiskManagement.FraudCheck.ResponseCode = FC0RiskManagement.FraudCheck.FcResponseCode <> D | If FCResponseCode=D the payment Completion will not be allowed .
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"3- Asses transaction risk from Fraud Check Results (FcResponseCode, FcScore and FcDetails) |  | "
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"3- Call  /api/spi/Payment | IsoResponseCode=00 , Approved=true | If you receive Approved false and a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,Step | Expected/Recommended Result | Note
+https://developer.powertranz.com/docs/spi-calls,SPI calls,table,"3- Call  /api/Capture or /api/Refund or /api/Void | IsoResponseCode=00 , Approved=true | If you receive Approved false and a different IsoResponseCode check the Response and Status Codes section for details."
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,,"Introduction
+This document is intended as a resource for developers to integrate Powertranz into a merchant's website . Tailored to technical audiences, this integration guide explains details about the simplified integration method optimized for Fraud Check support as a security layer.
+E-Commerce with Fraud Check support
+The Powertranz gateway can send financial requests (authorization, sale, refund, or void) to the payment networks for cardholder authorization with Fraud check support .Fraud C"
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,# Introduction,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,# E-Commerce with Fraud Check support,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,# Available endpoints,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,# Example,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,### Requirements,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,### Note !,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,# What's next?,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,"### The payment completion request will be declined by default if the FCResponseCode is D (Declined). Consequently, there is no need to initiate the payment completion if the Fraud Check is unsuccessful.",
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,"RiskMgmt | Non-financial transaction. Used for 3DS authentication,  to tokenize a card or Fraud Check. | Non-financial | POST | <API Root>/api/spi/riskmgmt"
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,Payment | Payment Completion. | Financial | POST | <API Root>/api/spi/payment
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,Void | Void an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,Step | Description
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,1.1 | The merchant web server displays the finalized shopping cart to the cardholder.
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,1.2 | The cardholder checks out.
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,"1.3 | The merchant sends an Auth, Sale, or RiskMgmt request to the Powertranz server with  FraudCheck flag enabled."
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,"1.4 | The Powertranz server, authenticates and validates the request coming from the merchant, generates a SpiToken, and replies to the merchant server withRedirectDataand an IsoResponseCode of SP4. If the request does not pass basic validation an error response will be returned."
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,"1.5 | The RedirectData can be found within the response received from the Auth/Sale/RiskMgmt endpoint. The response received contains an HTML form accompanied by JavaScript code. This code is then injected into an iFrame  which resides within the cardholder's browser, to initiate the subsequent steps .The iFrame, functioning within the cardholder's browser ,facilitates fraud check and interacts with the Powertranz server."
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,1.6 | Powertranz responds with  FraudCheck results to the merchant server via the cardholder browser. Note that this is not a financial transaction and is the result of Fraud Check only.
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,"1.7 | Based on the response and risk level, the merchant determines if they want to proceed with next steps."
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,1.8 | Powertranz returns the Auth/Sale payment response to the merchant server.
+https://developer.powertranz.com/docs/spi-fraud-check-1,SPI-Fraud Check,table,"1.9 | The merchant server then displays the final results to the cardholder browser. If the merchant originally called a Sale, the financial transaction is now complete, and then, following settlement (not controlled by PowerTranz), the cardholder will be billed, and the merchant account will be credited. If the merchant called an Auth, there will be a hold on funds, but a Capture must be sent when the merchant is ready to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,,"Introduction
+This document is intended as a resource for developers to integrate Powertranz into a merchant's website . Tailored to technical audiences, this integration guide explains details about the simplified integration method optimized for Fraud Check support as a security layer and performing financial transactions over the phone ( known as
+Call Center
+) .
+E-Commerce with Fraud Check support Over the Phone
+The Powertranz gateway can send financial requests (authorization, sale, refund, o"
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,# Introduction,
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,# E-Commerce with Fraud Check support Over the Phone,
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,# Available endpoints,
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,# Example,
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,### Requirements,
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,### Note !,
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header,
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,"### The payment completion request will be declined by default if the FCResponseCode is D (Declined). Consequently, there is no need to initiate the payment completion if the Fraud Check is unsuccessful.",
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,"RiskMgmt | Non-financial transaction. Used for 3DS authentication , to tokenize a card or Fraud Check | Non-financial | POST | <API Root>/api/spi/riskmgmt"
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,Payment | Payment Completion | Financial | POST | <API Root>/api/spi/payment
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,Void | Void an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,Step | Description
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,1.1 | Cardholder/Merchant connects to Call Center and requests to complete and order over the phone. Call Center performs its due diligence and collects required information.
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,"1.2 | Call Center server sends an Auth, Sale, or RiskMgmt request to the Powertranz server with  FraudCheck flag enabled and call center object populated to enable over the phone order processing"
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,"1.3 | The Powertranz server, authenticates and validates the request coming from the Call Center, generates a SpiToken. If the request does not pass basic validation an error response will be returned. Powertranz responds with  FraudCheck results to the Call Center server . Note that this is not a financial transaction and is the result of Fraud Check only."
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,"1.4 | Based on the response and risk level, the merchant determines if they want to proceed with completing the financial transaction. If RiskMgmt endpoint is called initially, the transaction stops at step 1.3 as a financial transaction cannot be performed after calling the RiskMgmt endpoint."
+https://developer.powertranz.com/docs/spi-fraud-check-call-center,SPI-Fraud Check - Call Center,table,"1.5 | Powertranz returns the Auth/Sale payment response to the Call Center server. If, originally Sale endpoint was called, the financial transaction is now complete, and then, following settlement (not controlled by Powertranz), the cardholder will be billed, and the merchant account will be credited. If Auth endpoint was called , there will be a hold on funds, but a Capture must be sent  to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,,"Introduction
+This document is intended as a resource for developers to integrate Powertranz into a merchant's website . Tailored to technical audiences, this integration guide explains details about the simplified integration method optimized for Fraud Check support as a security layer and performing financial transactions in real time without browser redirection for real time transactions. Note that this method does not support 3DS or HPP and the merchant is responsible for handling their own D"
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,# Introduction,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,# E-Commerce with Fraud Check support with No Data Collection,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,# Available endpoints,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,### Requirements,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,# Example,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,### Requirements,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,### Note !,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,"### The payment completion request will be declined by default if the FCResponseCode is D (Declined). Consequently, there is no need to initiate the payment completion if the Fraud Check is unsuccessful.",
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,"RiskMgmt | Non-financial transaction. Used for 3DS authentication , to tokenize a card or Fraud Check | Non-financial | POST | <API Root>/api/spi/riskmgmt"
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,Payment | Payment Completion | Financial | POST | <API Root>/api/spi/payment
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,Void | Void an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,Step | Description
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,1.1 | The cardholder finalizes their sale and checks out.
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,1.2 | Merchant server invokes the Device Data Collector process (not mandatory but strongly recommended).
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,"1.3 | Merchant server sends an Auth, Sale, or RiskMgmt request to the Powertranz server with  FraudCheck flag enabled and Fraud Check object populated with Method: NoDataCollection to enable a fraud check request without integrated DDC"
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,"1.4 | The Powertranz server, authenticates and validates the request coming from the merchant, generates a SpiToken. If the request does not pass basic validation an error response will be returned. Powertranz responds with FraudCheck results to the merchant server . Note that this is not a financial transaction and is the result of Fraud Check only."
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,"1.5 | Based on the response and risk level, the merchant determines if they want to proceed with completing the financial transaction. If RiskMgmt endpoint is called initially, the transaction stops at step 1.4 as a financial transaction cannot be performed after calling the RiskMgmt endpoint."
+https://developer.powertranz.com/docs/spi-fraud-check-no-data-collection,SPI-Fraud Check - No Data Collection,table,"1.6 | Powertranz returns the Auth/Sale payment response to the merchant server. If, originally Sale endpoint was called, the financial transaction is now complete, and then, following settlement (not controlled by Powertranz), the cardholder will be billed, and the merchant account will be credited. If Auth endpoint was called , there will be a hold on funds, but a Capture must be sent to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,,"Introduction
+This guide will walk you through simplified payment integration method for 3DS e-commerce transactions.
+How HPP Works in General ?
+When a customer is ready to make a payment on your e-commerce website, they click on the ""Checkout"" or ""Payment"" button. Instead of collecting payment information directly on your website, the customer is redirected to the secure hosted payment page provided by Powertranz. This ensures that the payment data never reaches your website, reducing security r"
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,# Introduction,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,# How HPP Works in General ?,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,# Available endpoints,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,# Example,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,### Requirements,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,### Note !,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,# What's next?,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,"RiskMgmt | Non-financial transaction. Used for 3DS authentication, to tokenize a card or Fraud Check. | Non-financial | POST | <API Root>/api/spi/riskmgmt"
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,"Payment | Payment Completion for
+3DS pre-authenticated
+sale or authorization
+transactions. | Financial | POST | <API Root>/api/spi/payment"
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,Void | Void an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,Step | Description
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,1.1 | The merchant web server displays the finalized shopping cart to the cardholder.
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,1.2 | The cardholder checks out.
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,"1.3 | The merchant sends an Auth, Sale, or RiskMgmt request to the Powertranz server, which includes ahosted
+page set and name. The relevant cardholder and payment details will be collected on the hosted page."
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,"1.4 | Powertranz authenticates the request coming from the merchant, generates a SpiToken, and replies to the merchant server withRedirectData. An IsoResponseCode of SP4 is returned if the request passes basic validation."
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,"1.5 | The Redirect Data can be found within the response received from the Auth/Sale/RiskMgmt endpoint. The response received contains an HTML form accompanied by JavaScript code. This code is then injected into an iFrame  which resides within the cardholder's browser, to initiate the subsequent steps .The iFrame, functioning within the cardholder's browser, interacts with Powertranz and will display the hosted page (HPP).                                                                               The cardholder enters credit card details and billing information then submits them by pressing ""Confirm Payment"""
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,1.6 | Powertranz processes the request and responds back  to the merchant server via the cardholder browser. Note that this is not a financial transaction but a confirmation that cardholder data was collected. Expected IsoResponseCode is HP0.
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,"1.7 | A payment completion is sent using the SpiToken and  Payment endpoint.The payment completion needs to be sent within 5 minutes. After 5 minutes, the SpiToken will be unavailable. The authorization request is then sent from the Powertranz server to the processor and to the issuing bank."
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,1.8 | Powertranz returns the Auth/Sale payment response to the merchant server.
+https://developer.powertranz.com/docs/spi-hpp-1,SPI-HPP,table,"1.9 | The merchant server then displays the final results to the cardholder browser. If the merchant originally called a Sale, the financial transaction is now complete, and then, following settlement (controlled by PowerTranz), the cardholder will be billed, and the merchant account will be credited. If the merchant called an Auth, there will be a hold on funds, but a Capture must be sent when the merchant is ready to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,,"Introduction
+This document is intended as a resource for developers  to integrate Powertranz into a merchant's website . Tailored to technical audiences, this integration guide explains details about simplified 3DS integration method optimized for executing e-commerce transactions via HPP and Fraud Check support as an additional security layer.
+E-Commerce with HPP support and Fraud Check
+The Powertranz gateway can send financial requests (authorization, sale, refund, or void) to the payment netw"
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,# Introduction,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,# E-Commerce with HPP support and Fraud Check,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,# Available endpoints,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,### Note !,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,# Example,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,### Requirements,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,### Important!,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,### Note !,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,## Presenting the cardholder with the RedirectData,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,# What's next?,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,"### The payment completion request will be declined by default if the FCResponseCode is D (Declined). Consequently, there is no need to initiate the payment completion if the Fraud Check service is unsuccessful.",
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,"RiskMgmt | Non-financial transaction. Used for 3DS authentication, to tokenize a card or Fraud Check. | Non-financial | POST | <API Root>/api/spi/riskmgmt"
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,Payment | Payment Completion. | Financial | POST | <API Root>/api/spi/payment
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,Void | Void an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,Step | Description
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,1.1 | The merchant web server displays the finalized shopping cart to the cardholder.
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,1.2 | The cardholder checks out.
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,"1.3 | The merchant sends an Auth, Sale, or RiskMgmt request to the Powertranz server with  FraudCheck flag enabled, and includes ahosted  page set and namewhere the relevant cardholder and payment details will be collected on the hosted page."
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,"1.4 | The Powertranz server, authenticates and validates the request coming from the merchant, generates a SpiToken, and replies to the merchant server withRedirectDataand an IsoResponseCode of SP4. If the request does not pass basic validation an error response will be returned."
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,"1.5 | The RedirectData can be found within the response received from the Auth/Sale/RiskMgmt endpoint. The response received contains an HTML form accompanied by JavaScript code. This code is then injected into an iFrame  which resides within the cardholder's browser, to initiate the subsequent steps .The iFrame, functioning within the cardholder's browser ,displays the HPP form, facilitates fraud check, interacts with cardholder on each step."
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,1.6 | Powertranz responds with FraudCheck results to the merchant server via the cardholder browser. Note that this is not a financial transaction and is the result of FraudCheck only.
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,"1.7 | Based on the response, the merchant determines if they want to proceed with payment completion. If the merchant chooses to proceed with the transaction, a payment completion is sent using the SpiToken and sending a Payment request. The payment completion needs to be sent within 5 minutes. After 5 minutes, the SpiToken will be unavailable. The authorization request is then sent from the Powertranz server to the processor and to the issuing bank."
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,1.8 | Powertranz returns the Auth/Sale payment response to the merchant server.
+https://developer.powertranz.com/docs/spi-hpp-fraud-check,SPI-HPP-Fraud Check,table,"1.9 | The merchant server then displays the final results to the cardholder browser. If the merchant originally called a Sale, the financial transaction is now complete, and then, following settlement (not controlled by Powertranz), the cardholder will be billed, and the merchant account will be credited. If the merchant called an Auth, there will be a hold on funds, but a Capture must be sent when the merchant is ready to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,,"Introduction
+This document is intended as a resource for developers seeking to integrate Powertranz payment processing functionalities into a merchant's website infrastructure. Tailored to technical audiences, this integration guide delves into the intricacies of a simplified 3DS integration method optimized for executing 3DS e-commerce transactions.
+E-Commerce with 3D-Secure
+The Powertranz gateway supports EMV 3D-Secure versions 2.x for cardholder authentication and sends financial requests (au"
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,# Introduction,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,# E-Commerce with 3D-Secure,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,### Note !,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,# Available endpoints,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,# Transaction Flow,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,# Example,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,### Note !,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,### Note !,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,## Presenting the cardholder with the RedirectData,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,### Note !,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,# What's next?,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,### The payment completion request does not require PowerTranz-PowerTranzId and PowerTranz-PowerTranzPassword values in the header.,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,"### The payment completion request will be declined by default if the 3DS authentication is unsuccessful. Consequently, there is no need to initiate the payment completion if the 3DS authentication is unsuccessful.",
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,# 💬 We're here to help!,
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,Endpoint | Description | Type | Method | URL
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,Alive | Gateway status | Non-financial | GET | <API Root>/api/alive
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,Auth | Performs an authorization securing funds for later capture. | Financial | POST | <API Root>/api/spi/auth
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,Sale | Performs an authorization with capture. | Financial | POST | <API Root>/api/spi/sale
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,RiskMgmt | Non-financial transaction. Used for 3DS authentication only or to tokenize a card. | Non-financial | POST | <API Root>/api/spi/riskmgmt
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,Payment | Payment Completion for3DS pre-authenticatedsale or authorizationtransactions. | Financial | POST | <API Root>/api/spi/payment
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,Capture | Captures a previously authorized transaction. | Financial | POST | <API Root>/api/capture
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,Refund | Refunds a previously authorized transaction | Financial | POST | <API Root>/api/refund
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,Void | Voids an authorization. | Financial | POST | <API Root>/api/void
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,Step | Description
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,1.1 | The merchant web server displays the finalized shopping cart to the cardholder.
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,1.2 | The cardholder checks out.
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,"1.3 | The merchant collects the cardholder payment information and sends an Auth, Sale, or RiskMgmt request (that includes the relevant cardholder and payment details) with the 3DS flag enabled."
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,"1.4 | The Powertranz server authenticates the request coming from the merchant, generates a SpiToken, and replies to the merchant server withRedirectDataand an IsoResponseCode of SP4.  If the request does not pass basic validation an error response will be returned."
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,"1.5 | The RedirectData can be found within the response received from the Auth/Sale/RiskMgmt endpoint. The response received contains an HTML form accompanied by JavaScript code. This code is then injected into an iFrame  which resides within the cardholder's browser, to initiate the subsequent steps .The iFrame, functioning within the cardholder's browser, interacts with PowerTranz and the appropriate 3DS servers, depending on the specific type of 3DS authentication that is necessary. Throughout this process, there are two potential scenarios: a fully ""Frictionless"" flow or the presentation of a challenge window (known as the Challenge flow) to the cardholder. Once the process is successfully completed, the iFrame is redirected to the MerchantResponseUrl, effectively restoring control of the flow to the Merchant application. For a practical example and code implementation, please consult theRecipe Section."
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,1.6 | Powertranz responds with the 3DS authentication result to the merchant server via the cardholder browser. Note that this is not a financial transaction and is the result of the 3DS authentication only. If the card does not support 3DS authentication an isoResponseCode of SP1 will be returned .
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,"1.7 | Based on the response, the merchant determines if they want to proceed with payment completion. If the merchant chooses to proceed with the transaction, a payment completion is sent using the SpiToken and sending a Payment request. The payment completion needs to be sent within 5 minutes. After 5 minutes, the SpiToken will be unavailable. The authorization request is then sent from the PowerTranz server to the processor and to the issuing bank."
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,1.8 | Powertranz returns the Auth/Sale payment response to the merchant server.
+https://developer.powertranz.com/docs/spi-integration-1,SPI-3DS,table,"1.9 | The merchant server then displays the final results to the cardholder browser. If the merchant originally called a Sale, the financial transaction is now complete, and then, following settlement (not controlled by PowerTranz), the cardholder will be billed, and the merchant account will be credited. If the merchant called an Auth, there will be a hold on funds, but a Capture must be sent when the merchant is ready to finalize the transaction and bill the cardholder."
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,,"There are two primary process flows for 3DS - frictionless and challenge. Frictionless occurs when no cardholder interaction is required during the authentication process. Challenge flow involves redirecting the cardholder browser to the issuer bank ACS server to complete one or more ""challenges"" before the authentication result is returned. Support for fingerprinting is determined by the issuer bank ACS server, and this can be included in both frictionless and challenge flows. The test cards wi"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,## Authorizations will approve for the following test cases,
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,## Authorizations will decline or not be available for the following test cases,
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,Test Case | Card Number | 3DS Version | PW | Notes
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-01-YA | 4012000000020071 | 2.x.x |  | Frictionless, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-02-AA | 4012000000020089 | 2.x.x |  | Frictionless, Status=A"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"M2-01-YA | 5100270000000023 | 2.x.x |  | Frictionless, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-03-YA | 4012000000020006 | 2.x.x | 3ds2 | Challenge, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"M2-03-YA | 5100270000000031 | 2.x.x | 3ds2 | Challenge, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-04-YA | 4012010000020070 | 2.x.x |  | Frictionless, Fingerprinting, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-05-AA | 4012010000020088 | 2.x.x |  | Frictionless, Fingerprinting, Status=A"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"M2-04-YA | 5100271000000120 | 2.x.x |  | Frictionless, Fingerprinting, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-06-YA | 4012010000020005 | 2.x.x | 3ds2 | Challenge, Fingerprinting, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,VI-01-0A | 4333333333332222 | non-3DS |  | Non-3DS Visa
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,MC-01-0A | 5333333333332222 | non-3DS |  | Non-3DS Mastercard
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"A2-01-YA* | 341111000000009 | 2.x.x |  | Frictionless, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"A2-02-AA | 341111000000011 | 2.x.x |  | Frictionless, Status=A"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"A2-03-YA | 341112000000001 | 2.x.x | 3ds2 | 3ds2 Challenge, Fingerprinting, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"A2-04-YA | 341111000000037 | 2.x.x | 3ds2 | 3ds2 Challenge, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"A2-05-YA | 341112000008012 | 2.x.x |  | Frictionless, Fingerprinting, Status=Y"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,AX-01-0A | 343333333333335 | non-3DS |  | Non-3DS AMEX
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,DS-01-0A | 6011111111111111 | non-3DS |  | Discover
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,JC-01-0A | 3528111111111108 | non-3DS |  | JCB
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,Test Case | Card Number | 3DS Version | PW | Notes
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-01- ND | 4012000000020121 | 2.x.x |  | Frictionless, Status=N, Payment Completion not permitted (response code 12)"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"M2-01-ND | 5100270000000098 | 2.x.x |  | Frictionless, Status=N, Payment Completion not permitted (response code 12)"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"M2-02-ND | 5100270000000056 | 2.x.x |  | Challenge, Status=N, Payment Completion not permitted (response code 12)"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"M2-02-RA | 5100270000000072 | 2.x.x |  | Frictionless, Status=R"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-02-AD | 4666666666662222 | 2.x.x |  | Frictionless, Status = A, ISO Response Code = 05, CVV Response = N"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"M2-03-UD | 5555666666662222 | 2.x.x |  | Frictionless, Status=U, ISO Response Code = 05"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-03-AD | 4111111111119999 | 2.x.x |  | Frictionless, Status = A, ISO Response Code = 98"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"M2-04-AD | 5111111111113333 | 2.x.x |  | Frictionless, Status = A, ISO Response Code = 05"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"V2-04-YD | 4111111111110000 | 2.x.x | 3ds2 | Challenge, Status =Y, ISO Response Code = 91"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"M2-05-YD | 5111111111110000 | 2.x.x | 3ds2 | Challenge, Status=Y, ISO Response Code = 91"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,"A2-01-ND | 341111000000029 | 2.x.x |  | Frictionless, Status=N,  Payment Completion not permitted (response code 12)"
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,DS-01-0D | 6011111111111152 | non-3DS |  | Discover
+https://developer.powertranz.com/docs/test-cards-and-cases,Test Cards and Cases,table,JC-01-0D | 3528111111111157 | non-3DS |  | JCB
+https://developer.powertranz.com/docs/transaction-review,Transaction Review,,"In the Kount Portal, you have the option to review a transaction by accessing the ""REPORTS"" area and selecting the ""Order Search"" option.
+The ""Order Search"" function in Kount is a feature that allows merchants or fraud analysts, to search and retrieve detailed information about transactions processed through their online platform or system. This function is an integral part of Kount's fraud prevention and risk management capabilities.
+The primary purpose of the ""Order Search"" function is to retr"
+https://developer.powertranz.com/docs/transaction-risk-assessment,Transaction Risk Assessment,,"As a merchant using Kount's fraud prevention solution via Powertranz SPI integration, here are some recommendations to effectively assess and manage your risk:
+Understand Kount's Capabilities
+: Familiarize yourself and your team with the features and functionalities of Kount's fraud prevention platform. Ensure that you understand how Kount assesses transactions and generates risk scores.
+Define Risk Tolerance
+: Determine your business's risk tolerance level. Consider factors such as industry nor"
+https://developer.powertranz.com/docs/transaction-risk-management,Transaction Risk Analysis,,"Combining ""ECI"" and ""3DS Authentication Status"" to estimate risk level"
+https://developer.powertranz.com/docs/user-management,User Management,,"From Kount admin menu you can control and manage user access to the Kount platform. This includes the ability to create, modify, and deactivate user accounts.
+Kount Portal - User Management
+Password policies are rules and requirements to ensure the security of user accounts and sensitive data within the Kount platform. These policies help prevent unauthorized access and ensure that passwords are strong and regularly updated. you can configure password policies based on your organization requirem"
+https://developer.powertranz.com/docs/vip-list,VIP List,,"VIP Lists in Kount's fraud prevention system  enable you to create and maintain lists of individuals, customers, or entities that you want to treat differently in terms of transaction evaluation. These lists help you customize the risk assessment process for specific parties based on their transaction specific information.
+For example, you can use VIP Lists to always allow transactions from specific email addresses or device IDs that are associated with genuine customers or partners. Transaction"
+https://developer.powertranz.com/recipes,Recipes,,Recipes
+https://developer.powertranz.com/recipes,Recipes,# Recipes,
+https://developer.powertranz.com/reference,/3DS2/Authenticate,,
+https://developer.powertranz.com/reference,/3DS2/Authenticate,# /3DS2/Authenticate,
+https://developer.powertranz.com/reference/get_alive,/Alive,,
+https://developer.powertranz.com/reference/get_alive,/Alive,# /Alive,
+https://developer.powertranz.com/reference/get_transactions-transactionidentifier,/Transactions/{transactionIdentifier},,
+https://developer.powertranz.com/reference/get_transactions-transactionidentifier,/Transactions/{transactionIdentifier},# /Transactions/{transactionIdentifier},
+https://developer.powertranz.com/reference/post_3ds2-authenticate,/3DS2/Authenticate,,
+https://developer.powertranz.com/reference/post_3ds2-authenticate,/3DS2/Authenticate,# /3DS2/Authenticate,
+https://developer.powertranz.com/reference/post_auth,/Auth,,
+https://developer.powertranz.com/reference/post_auth,/Auth,# /Auth,
+https://developer.powertranz.com/reference/post_capture,/Capture,,
+https://developer.powertranz.com/reference/post_capture,/Capture,# /Capture,
+https://developer.powertranz.com/reference/post_payment,/Payment,,
+https://developer.powertranz.com/reference/post_payment,/Payment,# /Payment,
+https://developer.powertranz.com/reference/post_refund,/Refund,,
+https://developer.powertranz.com/reference/post_refund,/Refund,# /Refund,
+https://developer.powertranz.com/reference/post_riskmgmt,/RiskMgmt,,
+https://developer.powertranz.com/reference/post_riskmgmt,/RiskMgmt,# /RiskMgmt,
+https://developer.powertranz.com/reference/post_sale,/Sale,,
+https://developer.powertranz.com/reference/post_sale,/Sale,# /Sale,
+https://developer.powertranz.com/reference/post_spi-auth,/spi/Auth,,
+https://developer.powertranz.com/reference/post_spi-auth,/spi/Auth,# /spi/Auth,
+https://developer.powertranz.com/reference/post_spi-payment,/spi/Payment,,
+https://developer.powertranz.com/reference/post_spi-payment,/spi/Payment,# /spi/Payment,
+https://developer.powertranz.com/reference/post_spi-riskmgmt,/spi/RiskMgmt,,
+https://developer.powertranz.com/reference/post_spi-riskmgmt,/spi/RiskMgmt,# /spi/RiskMgmt,
+https://developer.powertranz.com/reference/post_spi-sale,/spi/Sale,,
+https://developer.powertranz.com/reference/post_spi-sale,/spi/Sale,# /spi/Sale,
+https://developer.powertranz.com/reference/post_void,/Void,,
+https://developer.powertranz.com/reference/post_void,/Void,# /Void,
